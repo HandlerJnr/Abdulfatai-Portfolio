@@ -20,7 +20,7 @@ class RecruiterKnowledge(unittest.TestCase):
    self.assertIn(key,topics);self.assertTrue(topics[key]['evidence_guidance'])
  def test_dossiers_are_indexed_but_never_invent_proof_cards(self):
   records=a['recruiter_records'](DATA,a['RECORD_LIST'])
-  self.assertEqual(len(records),29)
+  self.assertEqual(len(records),30)
   self.assertTrue(all(r['knowledge_only'] for r in records))
   self.assertIn('escrow',next(r['text'] for r in records if r['id']=='recruiter-horal'))
  def test_named_project_retrieval_prioritises_contribution_and_strengths(self):

@@ -284,6 +284,42 @@
       "source_record_id": "synqit"
     },
     {
+      "record_id": "settle",
+      "title": "Settle",
+      "url": "/work/settle/",
+      "summary": "Putting a new international student’s first 30 days in the UK in the right order.",
+      "problem_role_contribution": [
+        "GOV.UK, UKCISA and universities already publish accurate lists of what to do on arrival. What they don’t show is which task unlocks which. A bank asks for proof of address; the usual proof is a university letter, issued only after enrolment and a term-time address; some landlords want a UK bank account first. Each counter is doing nothing wrong, and a student can still lose a week between them.",
+        "Product designer & builder · self-initiated · 2026",
+        "I framed the problem, wrote the survey and interview guide, ran the competitive review, designed the experience and built a native iOS and Android prototype in Expo / React Native around a dependency-ordering engine. The idea came from preparing for my own move to Brighton; my experience is one perspective, which is why the research covers different arrival circumstances."
+      ],
+      "decisions": [
+        "The unit of design is the link between two tasks, so a blocked step always says what unlocks it.",
+        "Today shows what can be done now; everything else waits with its reason.",
+        "Nobody should be turned away for a document nobody told them to bring.",
+        "UK terms are explained once in plain English, and every task links to GOV.UK or NHS guidance with a checked date, without pretending to be GOV.UK."
+      ],
+      "delivery_and_outcome_context": [
+        "The prototype covers onboarding, a dependency-ordered plan, task checklists, a calendar, a glossary, UK university search, light and dark themes and optional accounts. Engine behaviour is covered by 72 automated tests, colour contrast was measured against WCAG (one status chip was corrected from 4.39:1 to 4.75:1), and all 15 official links were machine-checked.",
+        "Settle guides; it does not submit forms or give immigration advice. Further participant research is under way for my MSc major project."
+      ],
+      "strengths": [
+        {
+          "capability": "Modelling dependencies between tasks",
+          "evidence": "The unit of design is the link between two tasks, so a blocked step always says what unlocks it."
+        },
+        {
+          "capability": "Changing scope in response to usability testing",
+          "evidence": "Testers understood their next step but asked whether they had time for it, so I added a calendar, suggested windows for each task and personal target dates."
+        },
+        {
+          "capability": "Taking a design through to a working, tested build",
+          "evidence": "The prototype covers onboarding, a dependency-ordered plan, task checklists, a calendar, a glossary, UK university search, light and dark themes and optional accounts. Engine behaviour is covered by 72 automated tests, colour contrast was measured against WCAG (one status chip was corrected from 4.39:1 to 4.75:1), and all 15 official links were machine-checked."
+        }
+      ],
+      "source_record_id": "settle"
+    },
+    {
       "record_id": "arete",
       "title": "Arete",
       "url": "/work/arete/",
