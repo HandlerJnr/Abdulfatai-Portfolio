@@ -1,0 +1,137 @@
+/* Premium layer — "Systems, shown"
+   Loaded last. Quiet, precise frame; the selected work carries the page.
+   Palette: paper #F1F2F0, panel #FAFAF9, ink #17191C, graphite #5B616B,
+   rule #D9DCDF, signal (accent) #2F45D8. */
+
+:root{
+  --pm-paper:#F1F2F0;
+  --pm-panel:#FAFAF9;
+  --pm-ink:#17191C;
+  --pm-graphite:#5B616B;
+  --pm-rule:#D9DCDF;
+  --pm-signal:#2F45D8;
+  --pm-radius-lg:14px;
+  --pm-radius-sm:8px;
+  --pm-ease:cubic-bezier(.2,.7,.2,1);
+}
+:root[data-theme="dark"]{
+  --pm-paper:#121417;
+  --pm-panel:#181B1F;
+  --pm-ink:#ECEDEF;
+  --pm-graphite:#9AA0A9;
+  --pm-rule:#2A2E34;
+  --pm-signal:#8C9BFF;
+}
+
+/* ---------- Identity panel ---------- */
+.home-panel_name{letter-spacing:-.01em}
+.home-panel_name-wrapper .text-style-label{
+  text-transform:none;letter-spacing:0;font-size:.95rem;color:var(--pm-graphite)
+}
+.positioning-heading{
+  font-size:clamp(2rem,2.55vw,2.9rem);
+  line-height:1.04;
+  letter-spacing:-.032em;
+  font-weight:400;
+  max-width:17ch;
+  text-wrap:balance;
+  margin-bottom:.35em;
+}
+.home-panel_text{max-width:58ch}
+
+/* Section labels: sentence case, no tracking, no brackets look */
+.text-style-label{text-transform:none;letter-spacing:0}
+
+/* ---------- Work column ---------- */
+.collection-heading h2{
+  font-size:clamp(1.6rem,1.9vw,2.1rem);
+  letter-spacing:-.025em;font-weight:400;
+}
+
+/* Featured work: all four visible together on wide screens */
+@media (min-width:1100px){
+  .section_feed > .portfolio-list > .feed_list,
+  .section_feed .portfolio-list > .feed_list:first-child{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:2.25rem 1.5rem;
+    align-items:start;
+  }
+}
+
+.project-card{display:block;color:inherit;text-decoration:none}
+.project-card_media{
+  position:relative;
+  aspect-ratio:3/2;
+  overflow:hidden;
+  border-radius:var(--pm-radius-lg);
+  background:var(--pm-panel);
+  box-shadow:inset 0 0 0 1px var(--pm-rule);
+}
+.project-card_media > img.horal-cover{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .7s var(--pm-ease);
+}
+/* Diagrams must never be cropped */
+.project-card_media > img[src*="/settle/dependency"]{object-fit:contain;background:#05060A}
+@media (hover:hover){
+  .project-card:hover .project-card_media > img.horal-cover{transform:scale(1.025)}
+}
+@media (prefers-reduced-motion:reduce){
+  .project-card_media > img.horal-cover{transition:none}
+  .project-card:hover .project-card_media > img.horal-cover{transform:none}
+}
+
+.project-card_copy{padding:.95rem .15rem 0}
+.project-card_title-row h3{
+  font-size:1.2rem;font-weight:500;letter-spacing:-.015em;
+}
+.project-card_copy > p{
+  color:var(--pm-graphite);max-width:46ch;margin-top:.2rem;line-height:1.45
+}
+.project-card_status{
+  display:inline-flex;align-items:center;gap:.5em;
+  margin-top:.55rem;
+  text-transform:none;letter-spacing:0;
+  font-size:.85rem;color:var(--pm-graphite);
+}
+.project-card_status::before{
+  content:"";width:6px;height:6px;border-radius:50%;
+  background:var(--pm-signal);flex:none;
+}
+
+/* "More shipped work": a compact index, not another wall of images */
+.more-projects > summary{
+  font-size:1.05rem;letter-spacing:-.01em;
+  padding:1.1rem 0;border-top:1px solid var(--pm-rule);border-bottom:1px solid var(--pm-rule);
+}
+@media (min-width:900px){
+  .more-projects .feed_list{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 1rem;
+  }
+  .more-projects .project-card_media{aspect-ratio:3/2;border-radius:var(--pm-radius-sm)}
+  .more-projects .project-card_title-row h3{font-size:1rem}
+  .more-projects .project-card_copy > p{font-size:.9rem}
+}
+
+/* Testimonial gets room to breathe */
+.work-reference blockquote{
+  font-size:clamp(1.25rem,1.6vw,1.6rem);
+  letter-spacing:-.02em;line-height:1.25;max-width:30ch;
+}
+
+/* Accent: links, focus, active states */
+a:focus-visible,button:focus-visible,summary:focus-visible{
+  outline:2px solid var(--pm-signal);outline-offset:3px;border-radius:4px;
+}
+.home-panel_link:hover,.project-evidence-link:hover,.project-links a:hover{color:var(--pm-signal)}
+.detail-tab[aria-selected="true"]{box-shadow:inset 0 -2px 0 var(--pm-signal)}
+
+/* Utility text in the identity panel: sentence case, quiet */
+.home-panel_theme-toggle,.home-panel_clock-location,.home-panel_clock-time{
+  text-transform:none;letter-spacing:0;
+}
+.home-panel_clock-time{font-variant-numeric:tabular-nums}
+.home-panel_theme-label,.home-panel_theme-divider{text-transform:none;letter-spacing:0}
+.horal-gallery-image[src*="/settle/dependency"]{object-fit:contain;background:#05060A}
+.work-panel_back{text-transform:none;letter-spacing:0}
